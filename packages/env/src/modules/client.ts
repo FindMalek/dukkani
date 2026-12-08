@@ -23,6 +23,9 @@ export const clientModule = {
       .enum(["production", "preview", "development"])
       .optional(),
     NEXT_PUBLIC_API_URL: z.url(),
+    NEXT_PUBLIC_UMAMI_URL: z.url().optional(),
+    NEXT_PUBLIC_UMAMI_WEBSITE_ID: z.string().optional(),
+    NEXT_PUBLIC_GLITCHTIP_DSN: z.url().optional(),
     NEXT_PUBLIC_ALLOWED_ORIGIN: z
       .string()
       .optional()
