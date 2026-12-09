@@ -7,6 +7,7 @@ import {
 } from "@dukkani/common/schemas/constants";
 import type { StorePublicOutput } from "@dukkani/common/schemas/store/output";
 import { isStoreSelectorEnabled } from "@dukkani/env";
+import { Analytics } from "@dukkani/ui/components/analytics";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import type { Metadata, Viewport } from "next";
 import { Cairo, Inter } from "next/font/google";
@@ -18,6 +19,7 @@ import { StoreFooter } from "@/components/layout/store-footer";
 import { StoreHeader } from "@/components/layout/store-header";
 import { StoreSelector } from "@/components/layout/store-selector";
 import { StoreSelectorBubble } from "@/components/layout/store-selector-bubble";
+import { env } from "@/env";
 import { handleAPIError } from "@/shared/api/error-handler";
 import { getQueryClient, orpc } from "@/shared/api/orpc";
 import { appConstants } from "@/shared/config/constants";
@@ -128,6 +130,10 @@ export default async function RootLayout({
             <StoreSelectorBubble locale={lang} />
           )}
         </Providers>
+        <Analytics
+          url={env.NEXT_PUBLIC_UMAMI_URL}
+          websiteId={env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+        />
       </body>
     </html>
   );

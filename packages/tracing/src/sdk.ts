@@ -24,7 +24,7 @@ import {
 } from "./otlp-exporter";
 
 export interface TracingConfig {
-  serviceName: string;
+  serviceName?: string;
   samplingRate?: number;
   enabled?: boolean;
   environment?: string;
@@ -83,7 +83,7 @@ export function initializeSDK(config: TracingConfig): NodeSDK | null {
   // Create resource with service information
   const resource = resourceFromAttributes(
     {
-      [ATTR_SERVICE_NAME]: config.serviceName,
+      [ATTR_SERVICE_NAME]: config.serviceName ?? "dukkani",
       [ATTR_SERVICE_VERSION]: process.env.npm_package_version ?? "0.1.0",
       ["deployment.environment.name"]: environment,
     },
@@ -100,6 +100,10 @@ export function initializeSDK(config: TracingConfig): NodeSDK | null {
   const metricsExporter = config.otlp
     ? createOTLPMetricExporter(config.otlp)
     : undefined;
+
+  if (!traceExporter && !logExporter && !metricsExporter) {
+    return null;
+  }
 
   // Choose span processor based on config
   // SimpleSpanProcessor: immediate export (good for serverless/debugging)

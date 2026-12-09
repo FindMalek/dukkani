@@ -5,12 +5,14 @@ import {
   LOCALES,
   type Locale,
 } from "@dukkani/common/schemas/constants";
+import { Analytics } from "@dukkani/ui/components/analytics";
 import type { Metadata, Viewport } from "next";
 import { Cairo, Inter } from "next/font/google";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Providers } from "@/components/layout/providers";
+import { env } from "@/env";
 
 const inter = Inter({
   variable: "--font-sans-latin",
@@ -77,6 +79,10 @@ export default async function RootLayout({
             <Footer />
           </div>
         </Providers>
+        <Analytics
+          url={env.NEXT_PUBLIC_UMAMI_URL}
+          websiteId={env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+        />
       </body>
     </html>
   );
